@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Index — Hero: dense work index</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#07080d; --ink:#f2f4ff; --dim:#8b90ad; --line:rgba(255,255,255,.1);
+    --blue:#2d6bff; --cyan:#33e1ff; --pink:#ff3d8b;
+    --display:"Space Grotesk",system-ui,sans-serif; --sans:"Inter",system-ui,sans-serif; --mono:"JetBrains Mono",monospace;
+    --pad:clamp(18px,3.4vw,54px);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;min-height:100%}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+  .bgfx{position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:
+      radial-gradient(50% 40% at 82% 0%, rgba(45,107,255,.42), transparent 62%),
+      radial-gradient(40% 40% at 8% 90%, rgba(51,225,255,.16), transparent 65%),
+      radial-gradient(30% 30% at 60% 60%, rgba(255,61,139,.12), transparent 70%)}
+  .lines{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.35;
+    background-image:linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:calc(100% / 6) 100%}
+
+  .page{position:relative;z-index:2;min-height:100vh;display:flex;flex-direction:column}
+
+  nav{display:flex;align-items:center;gap:clamp(14px,3vw,40px);padding:18px var(--pad);border-bottom:1px solid var(--line)}
+  .logo{display:flex;align-items:center;gap:9px;font-family:var(--display);font-weight:700;font-size:16px;letter-spacing:-.02em}
+  .logo i{width:9px;height:9px;border-radius:2px;background:var(--blue);box-shadow:0 0 18px var(--blue)}
+  .nl{display:flex;gap:24px;margin-left:14px}
+  .nl a{color:var(--dim);text-decoration:none;font-size:13.5px;font-weight:500}
+  .nl a:hover{color:#fff}
+  .nr{margin-left:auto;display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+  .nr .live{display:inline-flex;align-items:center;gap:7px}
+  .nr .live i{width:6px;height:6px;border-radius:50%;background:#33e1ff;box-shadow:0 0 12px #33e1ff}
+  .cta{text-decoration:none;font-family:var(--sans);font-size:13px;font-weight:600;color:#07080d;background:#fff;
+    padding:10px 18px;border-radius:9px;letter-spacing:0;text-transform:none}
+  .cta:hover{background:var(--cyan)}
+
+  .wrap{flex:1;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,.95fr);gap:clamp(18px,3vw,50px);
+    padding:clamp(22px,3vw,46px) var(--pad) clamp(16px,2vw,26px);max-width:1600px;width:100%;margin:0 auto;align-items:start}
+
+  .kicker{display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin-bottom:14px}
+  .kicker b{color:var(--cyan);font-weight:400}
+  h1{margin:0;font-family:var(--display);font-weight:600;font-size:clamp(34px,3.9vw,58px);line-height:1.02;letter-spacing:-.035em;max-width:22ch}
+  h1 span{color:transparent;background:linear-gradient(96deg,#7fa8ff,#33e1ff);-webkit-background-clip:text;background-clip:text}
+
+  .filters{display:flex;flex-wrap:wrap;gap:7px;margin:18px 0 10px}
+  .chip{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);
+    border:1px solid var(--line);border-radius:999px;padding:6px 11px;background:rgba(255,255,255,.03)}
+  .chip.on{color:#07080d;background:var(--cyan);border-color:var(--cyan);font-weight:500}
+
+  .rows{border-top:1px solid var(--line);margin-top:4px}
+  .r{display:grid;grid-template-columns:44px minmax(0,1fr) 120px 74px;gap:12px;align-items:center;
+    padding:13px 8px;border-bottom:1px solid var(--line);text-decoration:none;color:inherit;position:relative;transition:background .25s,padding-left .3s}
+  .r:hover{background:rgba(255,255,255,.04);padding-left:16px}
+  .r .n{font-family:var(--mono);font-size:10px;color:#5f6585}
+  .r .t{font-family:var(--display);font-size:clamp(15px,1.5vw,21px);font-weight:500;letter-spacing:-.02em}
+  .r .t em{font-style:normal;color:var(--dim);font-size:.62em;margin-left:8px;letter-spacing:0}
+  .r .s{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+  .r .y{font-family:var(--mono);font-size:10px;color:#5f6585;text-align:right}
+  .r:hover .y{color:var(--cyan)}
+  .r .bar{position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--cyan);transform:scaleY(0);transform-origin:top;transition:transform .3s}
+  .r:hover .bar{transform:scaleY(1)}
+
+  /* preview card */
+  .prev{position:sticky;top:20px;border:1px solid var(--line);border-radius:16px;overflow:hidden;
+    background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.02));backdrop-filter:blur(18px)}
+  .pbar{display:flex;align-items:center;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.04)}
+  .pbar i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.24)}
+  .pbar p{margin:0 0 0 6px;font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:#9aa0bf}
+  .pbody{padding:12px;display:grid;gap:10px}
+  .shot{height:132px;border-radius:10px;position:relative;overflow:hidden;
+    background:radial-gradient(70% 90% at 20% 10%, rgba(45,107,255,.95), transparent 60%),
+               linear-gradient(140deg,#101a3a,#0a1128)}
+  .shot:after{content:"";position:absolute;inset:auto 12px 12px 12px;height:8px;border-radius:3px;background:rgba(255,255,255,.75)}
+  .shot:before{content:"";position:absolute;inset:auto 12px 26px 12px;height:6px;width:44%;border-radius:3px;background:rgba(255,255,255,.35)}
+  .meta{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .mbox{border:1px solid var(--line);border-radius:9px;padding:8px 10px;background:rgba(255,255,255,.03)}
+  .mbox p{margin:0;font-family:var(--mono);font-size:8px;letter-spacing:.12em;text-transform:uppercase;color:#7f86a8}
+  .mbox b{display:block;margin-top:3px;font-size:14px;letter-spacing:-.02em}
+  .mbox b.g{color:var(--cyan)}
+  .stat{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:10px;
+    background:linear-gradient(120deg,rgba(45,107,255,.3),rgba(51,225,255,.12));border:1px solid rgba(51,225,255,.28)}
+  .stat b{font-family:var(--display);font-size:20px;letter-spacing:-.03em}
+  .stat span{font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:#bfe9ff;text-align:right}
+
+  footer{display:flex;align-items:center;gap:20px;padding:12px var(--pad) 16px;border-top:1px solid var(--line);
+    font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:#5f6585}
+  footer .sp{flex:1}
+
+  @media (max-width:1080px){
+    .wrap{grid-template-columns:1fr}
+    .prev{position:static;order:2;max-width:420px}
+    .r{grid-template-columns:34px minmax(0,1fr) 74px}
+    .r .s{display:none}
+  }
+  @media (max-width:680px){
+    .nl{display:none}
+    h1{font-size:clamp(28px,8.6vw,40px)}
+  }
+</style>
+</head>
+<body>
+<div class="bgfx"></div>
+<div class="lines"></div>
+
+<div class="page">
+  <nav>
+    <p class="logo"><i></i>Index Studio</p>
+    <div class="nl"><a href="#">Work</a><a href="#">Studio</a><a href="#">Journal</a><a href="#">Contact</a></div>
+    <div class="nr">
+      <span class="live"><i></i>2 slots open</span>
+      <a class="cta" href="#">Start a project</a>
+    </div>
+  </nav>
+
+  <div class="wrap">
+    <div>
+      <p class="kicker"><b>01</b> Selected work · 2019—2026 · <b>31</b> projects</p>
+      <h1>Interfaces that <span>earn the click</span> — and the second one.</h1>
+
+      <div class="filters">
+        <span class="chip on">All 31</span>
+        <span class="chip">SaaS 14</span>
+        <span class="chip">Commerce 9</span>
+        <span class="chip">Brand 8</span>
+      </div>
+
+      <div class="rows">
+        <a class="r" href="#"><span class="bar"></span><span class="n">01</span><span class="t">Northwind <em>design system + site</em></span><span class="s">SaaS</span><span class="y">2026</span></a>
+        <a class="r" href="#"><span class="bar"></span><span class="n">02</span><span class="t">Kerosene <em>storefront rebuild</em></span><span class="s">Commerce</span><span class="y">2026</span></a>
+        <a class="r" href="#"><span class="bar"></span><span class="n">03</span><span class="t">Atlas <em>portfolio + CMS</em></span><span class="s">Brand</span><span class="y">2025</span></a>
+        <a class="r" href="#"><span class="bar"></span><span class="n">04</span><span class="t">Orbital <em>onboarding flow</em></span><span class="s">SaaS</span><span class="y">2025</span></a>
+        <a class="r" href="#"><span class="bar"></span><span class="n">05</span><span class="t">Mosaic <em>checkout redesign</em></span><span class="s">Commerce</span><span class="y">2024</span></a>
+        <a class="r" href="#"><span class="bar"></span><span class="n">06</span><span class="t">Ardent <em>brand site</em></span><span class="s">Brand</span><span class="y">2024</span></a>
+        <a class="r" href="#"><span class="bar"></span><span class="n">07</span><span class="t">Fielder <em>dashboard v2</em></span><span class="s">SaaS</span><span class="y">2023</span></a>
+      </div>
+    </div>
+
+    <aside class="prev" aria-hidden="true">
+      <div class="pbar"><i></i><i></i><i></i><p>northwind.io / live</p></div>
+      <div class="pbody">
+        <div class="shot"></div>
+        <div class="meta">
+          <div class="mbox"><p>Lighthouse</p><b class="g">99</b></div>
+          <div class="mbox"><p>LCP</p><b>0.9s</b></div>
+        </div>
+        <div class="stat"><b>+64%</b><span>conversion<br/>after rebuild</span></div>
+      </div>
+    </aside>
+  </div>
+
+  <footer><span>Index Studio · Cairo</span><span class="sp"></span><span>31 projects · 12 industries</span><span>Available Q2</span></footer>
+</div>
+</body>
+</html>
