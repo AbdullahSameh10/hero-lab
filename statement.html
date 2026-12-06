@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Studio Kerosene — Hero B: Poster</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --black:#0a0a0a; --lime:#d9ff2e; --orange:#ff4d1c; --paper:#f4f2ea;
+    --display:"Anton",Impact,sans-serif; --mono:"Space Mono",ui-monospace,monospace;
+    --pad:clamp(18px,3.4vw,52px);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;min-height:100%}
+  body{background:var(--black);color:var(--paper);font-family:var(--mono);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+
+  .glow{position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:
+      radial-gradient(46% 46% at 84% 18%, rgba(255,77,28,.55), transparent 62%),
+      radial-gradient(40% 40% at 12% 84%, rgba(217,255,46,.18), transparent 65%);
+    filter:blur(20px)}
+  .grain{position:fixed;inset:0;z-index:3;pointer-events:none;opacity:.22;mix-blend-mode:soft-light;
+    background-image:radial-gradient(rgba(255,255,255,.6) .6px, transparent .6px);background-size:3px 3px}
+
+  .page{position:relative;z-index:2;min-height:100vh;display:flex;flex-direction:column}
+
+  /* top bar */
+  .top{display:flex;align-items:center;gap:18px;padding:14px var(--pad);border-bottom:1px solid rgba(244,242,234,.16);
+    font-size:10.5px;letter-spacing:.16em;text-transform:uppercase}
+  .top .logo{font-family:var(--display);font-size:20px;letter-spacing:.02em;color:var(--lime);line-height:1}
+  .top .sep{flex:1}
+  .top a{color:rgba(244,242,234,.66);text-decoration:none}
+  .top a:hover{color:var(--lime)}
+  .top .dot{width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 12px var(--lime);display:inline-block;margin-right:7px}
+
+  /* stage */
+  .aster{position:absolute;right:clamp(10px,6vw,120px);top:clamp(30px,7vw,90px);width:clamp(120px,17vw,260px);height:auto;
+    color:var(--lime);opacity:.16;animation:spin 26s linear infinite;pointer-events:none;z-index:0}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .stage{flex:1;display:flex;flex-direction:column;justify-content:center;padding:clamp(14px,2.2vw,34px) var(--pad) 0;position:relative}
+
+  .kicker{display:flex;align-items:center;gap:14px;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:rgba(244,242,234,.7);margin-bottom:clamp(10px,1.4vw,18px)}
+  .kicker .bar{width:56px;height:2px;background:var(--lime)}
+  .kicker b{color:var(--lime);font-weight:400}
+
+  h1{margin:0;font-family:var(--display);font-weight:400;text-transform:uppercase;
+    font-size:clamp(42px,9.4vw,150px);line-height:.84;letter-spacing:-.015em;color:var(--paper)}
+  h1 .line{display:block;white-space:nowrap}
+  h1 .lime{color:var(--lime)}
+  h1 .out{color:transparent;-webkit-text-stroke:2px rgba(244,242,234,.55)}
+  h1 sup{font-family:var(--mono);font-size:.1em;vertical-align:super;letter-spacing:0;color:var(--orange);-webkit-text-stroke:0}
+
+  .row{display:flex;align-items:flex-end;gap:clamp(18px,3vw,44px);margin-top:clamp(12px,1.6vw,22px)}
+  .quote{max-width:62ch;margin-top:clamp(12px,1.6vw,20px);font-size:clamp(10.5px,.86vw,12px);line-height:1.7;color:rgba(244,242,234,.62)}
+  .quote p{margin:0}
+  .quote span{display:block;margin-top:5px;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:rgba(244,242,234,.4)}
+  .rail{position:absolute;right:clamp(16px,4vw,70px);top:clamp(120px,22vw,300px);writing-mode:vertical-rl;
+    font-size:9.5px;letter-spacing:.28em;text-transform:uppercase;color:rgba(244,242,234,.34)}
+  .stats{position:absolute;right:clamp(16px,4vw,70px);bottom:clamp(20px,3vw,44px);display:grid;gap:10px;text-align:right}
+  .stats div{border-right:2px solid var(--lime);padding-right:12px}
+  .stats b{display:block;font-family:var(--display);font-size:clamp(18px,1.9vw,28px);letter-spacing:.01em;color:var(--paper);line-height:1}
+  .stats span{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:rgba(244,242,234,.45)}
+  .blurb{max-width:38ch;font-size:clamp(12px,1.02vw,14px);line-height:1.75;color:rgba(244,242,234,.74);letter-spacing:.01em}
+  .blurb b{color:var(--paper);font-weight:700}
+  .cta{display:flex;gap:10px;flex-wrap:wrap;margin-left:0;margin-top:clamp(14px,1.8vw,22px)}
+  .btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--mono);font-weight:700;
+    font-size:11px;letter-spacing:.16em;text-transform:uppercase;padding:15px 22px;border-radius:2px;
+    background:var(--lime);color:#0a0a0a;transition:transform .2s,background .2s}
+  .btn:hover{transform:translate(-2px,-2px);background:#eaff6a;box-shadow:4px 4px 0 var(--orange)}
+  .btn.out{background:transparent;color:var(--paper);border:1px solid rgba(244,242,234,.3)}
+  .btn.out:hover{background:rgba(244,242,234,.08);box-shadow:none}
+
+  /* the work card, pinned over the type */
+  .card{position:absolute;right:clamp(16px,4vw,72px);top:clamp(56px,8vw,110px);width:clamp(170px,15vw,240px);
+    transform:rotate(4deg);border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.16);
+    background:linear-gradient(160deg,#171717,#0d0d0d);box-shadow:0 40px 80px -30px rgba(0,0,0,.9);
+    animation:bob 8s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:rotate(4deg) translateY(0)}50%{transform:rotate(3deg) translateY(-12px)}}
+  .card .cb{display:flex;gap:4px;padding:8px 10px;background:rgba(255,255,255,.06)}
+  .card .cb i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.25)}
+  .card .cb p{margin:0 0 0 6px;font-size:8px;letter-spacing:.1em;color:rgba(255,255,255,.5)}
+  .card .cbody{padding:10px}
+  .thumb{height:74px;border-radius:8px;background:
+    radial-gradient(70% 90% at 20% 20%, rgba(255,77,28,.9), transparent 60%),
+    linear-gradient(135deg,#2a1a12,#3b2a1d);position:relative;overflow:hidden}
+  .thumb:after{content:"";position:absolute;left:10px;bottom:10px;width:44%;height:7px;border-radius:2px;background:rgba(255,255,255,.7)}
+  .thumb:before{content:"";position:absolute;left:10px;bottom:22px;width:66%;height:5px;border-radius:2px;background:rgba(255,255,255,.35)}
+  .cl{display:flex;justify-content:space-between;align-items:center;margin-top:9px;font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+  .cl b{color:var(--lime);font-weight:400}
+
+  /* marquee */
+  .strip{margin-top:auto;background:var(--lime);color:#0a0a0a;overflow:hidden;transform:rotate(-1.2deg) scale(1.02);
+    border-top:2px solid #0a0a0a;border-bottom:2px solid #0a0a0a}
+  .strip .tr{display:flex;gap:28px;width:max-content;padding:9px 0;animation:slide 24s linear infinite;
+    font-family:var(--display);font-size:clamp(14px,1.5vw,20px);letter-spacing:.02em;text-transform:uppercase;white-space:nowrap}
+  .strip .tr span{display:inline-flex;align-items:center;gap:28px}
+  .strip .tr i{width:8px;height:8px;background:#0a0a0a;transform:rotate(45deg)}
+  @keyframes slide{to{transform:translateX(-50%)}}
+
+  /* info bar */
+  .info{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(244,242,234,.16)}
+  .info div{padding:14px var(--pad);border-right:1px solid rgba(244,242,234,.12)}
+  .info div:last-child{border-right:0}
+  .info p{margin:0;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:rgba(244,242,234,.45)}
+  .info b{display:block;margin-top:5px;font-size:11.5px;letter-spacing:.06em;color:var(--paper);font-weight:400}
+  .info b span{color:var(--lime)}
+
+  @media (max-width:1080px){
+    .card{position:relative;right:auto;top:auto;margin:0 0 14px auto;transform:none;animation:none;width:190px}
+    h1 .line{white-space:normal}
+  }
+  @media (max-width:760px){
+    .row{flex-direction:column;align-items:flex-start}
+    .cta{margin-left:0}
+    .info{grid-template-columns:1fr 1fr}
+    .info div:nth-child(2n){border-right:0}
+    .top a:nth-of-type(n+3){display:none}
+    h1{font-size:clamp(46px,15vw,88px)}
+  }
+</style>
+</head>
+<body>
+<div class="glow"></div>
+<div class="grain"></div>
+
+<div class="page">
+  <div class="top">
+    <p class="logo">KEROSENE</p>
+    <span class="sep"></span>
+    <a href="#">Work</a><a href="#">Studio</a><a href="#">Services</a><a href="#">Contact</a>
+    <span><span class="dot"></span>Booking May</span>
+  </div>
+
+  <div class="stage">
+    <div class="kicker"><span class="bar"></span>Web design studio · Cairo <b>/ since 2019</b></div>
+
+    <svg class="aster" viewBox="0 0 100 100" aria-hidden="true"><g fill="currentColor"><path d="M46 4h8v30.5l21.2-21.2 5.7 5.7L59.7 40.2H92v8H59.7l21.2 21.2-5.7 5.7L54 53.9V96h-8V53.9L24.8 75.1l-5.7-5.7 21.2-21.2H8v-8h32.3L19.1 19l5.7-5.7L46 34.5z"/></g></svg>
+
+    <div class="card" aria-hidden="true">
+      <div class="cb"><i></i><i></i><i></i><p>kerosene.studio</p></div>
+      <div class="cbody">
+        <div class="thumb"></div>
+        <div class="cl"><span>Latest build</span><b>+64% CVR</b></div>
+      </div>
+    </div>
+
+    <h1>
+      <span class="line lime">Sites that</span>
+      <span class="line">sell the</span>
+      <span class="line out">thing<sup>®</sup></span>
+    </h1>
+
+    <div class="rail" aria-hidden="true">Available May 2027 · Cairo · 128 projects shipped</div>
+
+    <div class="stats" aria-hidden="true">
+      <div><b>128</b><span>projects shipped</span></div>
+      <div><b>+41%</b><span>avg. conversion uplift</span></div>
+      <div><b>3 wks</b><span>typical build</span></div>
+    </div>
+
+    <div class="row" style="margin-top:clamp(10px,1.4vw,18px)">
+      <p class="blurb">We build fast, loud storefronts and landing pages for brands that can't afford to blend in. <b>Strategy, design and build</b> in one studio, shipped in three weeks.</p>
+      <div class="cta">
+        <a class="btn" href="#">Start a project</a>
+        <a class="btn out" href="#">See the work</a>
+      </div>
+    </div>
+
+    <div class="quote">
+      <p>“Kerosene rebuilt our storefront in three weeks. Conversion went up 64% and we finally look like the brand we sell.”</p>
+      <span>— Hana Selim, founder · 4.9 on Clutch</span>
+    </div>
+  </div>
+
+  <div class="strip" aria-hidden="true">
+    <div class="tr">
+      <span>E-commerce<i></i>Landing pages<i></i>Design systems<i></i>Motion<i></i>Shopify + Next.js<i></i>Brand sites<i></i></span>
+      <span>E-commerce<i></i>Landing pages<i></i>Design systems<i></i>Motion<i></i>Shopify + Next.js<i></i>Brand sites<i></i></span>
+    </div>
+  </div>
+
+  <div class="info">
+    <div><p>Studio</p><b>Cairo <span>·</span> remote</b></div>
+    <div><p>Projects shipped</p><b>128 <span>and counting</span></b></div>
+    <div><p>Average uplift</p><b>+41% <span>conversion</span></b></div>
+    <div><p>Response time</p><b>under 4h <span>weekdays</span></b></div>
+  </div>
+</div>
+</body>
+</html>
