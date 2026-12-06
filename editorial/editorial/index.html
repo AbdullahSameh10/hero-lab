@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Atlas — Hero: full-bleed editorial</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bone:#eae4d9; --ink:#191713; --warm:#e2542c; --stone:#8b8175;
+    --serif:"Fraunces",Georgia,serif; --sans:"Inter Tight",system-ui,sans-serif; --mono:"JetBrains Mono",monospace;
+    --pad:clamp(18px,3.4vw,54px);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;min-height:100%}
+  body{background:var(--bone);color:var(--ink);font-family:var(--sans);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+  .page{height:100vh;display:grid;grid-template-rows:auto 1fr auto;position:relative;overflow:hidden}
+
+  /* micro top bar */
+  .micro{display:flex;align-items:center;gap:26px;padding:12px var(--pad);border-bottom:1px solid rgba(25,23,19,.14);
+    font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(25,23,19,.62)}
+  .micro b{color:var(--ink);font-weight:500}
+  .micro .sp{flex:1}
+  .micro a{color:inherit;text-decoration:none}
+  .micro a:hover{color:var(--warm)}
+
+  .hero{flex:1;display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);min-height:0}
+
+  /* left: type */
+  .copy{padding:clamp(24px,4vw,64px) var(--pad) clamp(14px,1.6vw,24px);display:flex;flex-direction:column;justify-content:center;position:relative;z-index:2}
+  .tag{display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--stone);margin-bottom:clamp(16px,2.2vw,30px)}
+  .tag i{width:34px;height:1px;background:var(--warm)}
+  h1{margin:0;font-family:var(--serif);font-weight:300;font-size:clamp(40px,5.2vw,80px);line-height:.98;letter-spacing:-.03em}
+  h1 em{font-style:italic;color:var(--warm)}
+  .lede{margin:clamp(16px,2vw,26px) 0 0;max-width:40ch;font-size:clamp(13.5px,1.02vw,16px);line-height:1.7;color:rgba(25,23,19,.72)}
+  .cta{display:flex;align-items:center;gap:16px;margin-top:clamp(20px,2.6vw,34px);flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:13.5px;
+    padding:14px 22px;border-radius:999px;background:var(--ink);color:var(--bone);transition:transform .25s,background .25s}
+  .btn:hover{background:var(--warm);transform:translateY(-2px)}
+  .btn.line{background:transparent;color:var(--ink);border:1px solid rgba(25,23,19,.28)}
+  .btn.line:hover{background:rgba(25,23,19,.05);border-color:rgba(25,23,19,.5)}
+
+  /* right: the render */
+  .visual{position:relative;overflow:hidden;background:linear-gradient(160deg,#efe9de,#dcd3c4 55%,#c9bfae)}
+  .visual svg{position:absolute;inset:0;width:100%;height:100%}
+  .vlabel{position:absolute;left:22px;bottom:20px;font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:rgba(25,23,19,.5);z-index:3}
+  .vtag{position:absolute;right:20px;top:18px;z-index:3;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--bone);background:rgba(25,23,19,.82);padding:7px 11px;border-radius:999px;backdrop-filter:blur(6px)}
+
+  /* project index */
+  .index{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid rgba(25,23,19,.16)}
+  .prow{display:flex;align-items:baseline;gap:12px;padding:13px var(--pad) 15px;border-right:1px solid rgba(25,23,19,.12);
+    text-decoration:none;color:inherit;transition:background .25s}
+  .prow:last-child{border-right:0}
+  .prow:hover{background:rgba(25,23,19,.045)}
+  .prow .n{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:var(--stone)}
+  .prow .t{font-family:var(--serif);font-size:16px;letter-spacing:-.01em}
+  .prow .m{margin-left:auto;font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--stone)}
+
+  @media (max-width:1020px){
+    .hero{grid-template-columns:1fr}
+    .visual{min-height:clamp(280px,58vw,420px);order:2}
+    .copy{order:1;padding-bottom:26px}
+    .index{grid-template-columns:1fr}
+    .prow{border-right:0;border-bottom:1px solid rgba(25,23,19,.1)}
+  }
+  @media (max-width:600px){
+    .micro a:nth-of-type(n+2){display:none}
+    h1{font-size:clamp(34px,10.4vw,50px)}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="micro">
+    <span><b>Atlas</b> · architecture &amp; interiors</span>
+    <span class="sp"></span>
+    <a href="#">studio@atlas-arch.example</a>
+    <a href="#">+20 3 555 0148</a>
+    <a href="#">Alexandria · Cairo</a>
+  </div>
+
+  <section class="hero">
+    <div class="copy">
+      <p class="tag"><i></i>Selected works 2019 — 2026</p>
+      <h1>Buildings that keep <em>their</em> history.</h1>
+      <p class="lede">We take existing structures and give them a second life: extensions that read as new, interiors that respect what was there, and a single team from survey to handover.</p>
+      <div class="cta">
+        <a class="btn" href="#">Start a project</a>
+        <a class="btn line" href="#">See the portfolio</a>
+      </div>
+    </div>
+
+    <div class="visual" aria-hidden="true">
+      <span class="vtag">Rendering · Block 04</span>
+      <svg viewBox="0 0 900 900" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+            <stop stop-color="#f3ede2"/><stop offset="1" stop-color="#ddd3c2"/>
+          </linearGradient>
+          <linearGradient id="face1" x1="0" y1="0" x2="1" y2="1">
+            <stop stop-color="#fbf6ec"/><stop offset="1" stop-color="#e6dccb"/>
+          </linearGradient>
+          <linearGradient id="face2" x1="0" y1="0" x2="1" y2="1">
+            <stop stop-color="#c8bda9"/><stop offset="1" stop-color="#a89c88"/>
+          </linearGradient>
+          <linearGradient id="face3" x1="0" y1="0" x2="0" y2="1">
+            <stop stop-color="#8e8271"/><stop offset="1" stop-color="#6d6355"/>
+          </linearGradient>
+          <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+            <stop stop-color="#3b3a36"/><stop offset=".5" stop-color="#565550"/><stop offset="1" stop-color="#2e2d2a"/>
+          </linearGradient>
+          <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#c9bfac"/><stop offset="1" stop-color="#b8ad99"/></linearGradient>
+          <radialGradient id="sun" cx=".72" cy=".18" r=".6">
+            <stop stop-color="#fff8ea" stop-opacity=".95"/><stop offset="1" stop-color="#fff8ea" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <rect width="900" height="900" fill="url(#sky)"/>
+        <rect width="900" height="900" fill="url(#sun)"/>
+
+        <!-- ground -->
+        <path d="M0 700 L900 640 L900 900 L0 900 Z" fill="#cfc5b3"/>
+        <path d="M0 700 L900 640 L900 900 L0 900 Z" fill="url(#ground)"/>
+        <!-- background blocks -->
+        <path d="M60 470 L250 430 L250 700 L60 726 Z" fill="#ded4c2"/>
+        <path d="M250 430 L360 404 L360 676 L250 700 Z" fill="#cdc2ae"/>
+        <path d="M60 470 L250 430 L360 404" stroke="#c3b8a4" stroke-width="1.2" fill="none"/>
+        <path d="M760 470 L900 440 L900 700 L760 720 Z" fill="#d8cebc"/>
+        <!-- cast shadow -->
+        <path d="M250 660 L560 700 L720 640 L900 690 L900 900 L250 900 Z" fill="#a89c88" opacity=".35"/>
+        <path d="M0 700 L900 640" stroke="#b6ab97" stroke-width="1.5"/>
+
+        <!-- main volume -->
+        <path d="M250 250 L560 300 L560 700 L250 660 Z" fill="url(#face1)"/>
+        <path d="M560 300 L720 250 L720 640 L560 700 Z" fill="url(#face2)"/>
+        <path d="M250 250 L410 200 L720 250 L560 300 Z" fill="#f7f2e7"/>
+
+        <!-- glass grid on the tall face -->
+        <g stroke="#8b8175" stroke-width="1" opacity=".55">
+          <path d="M250 340 L560 385"/><path d="M250 430 L560 470"/><path d="M250 520 L560 555"/><path d="M250 610 L560 640"/>
+          <path d="M310 258 L310 668"/><path d="M370 266 L370 676"/><path d="M430 274 L430 684"/><path d="M490 282 L490 692"/>
+        </g>
+
+        <!-- inset glazing -->
+        <path d="M590 330 L690 300 L690 600 L590 632 Z" fill="url(#glass)" opacity=".92"/>
+        <g stroke="#cfc5b3" stroke-width="1" opacity=".4">
+          <path d="M590 400 L690 372"/><path d="M590 470 L690 440"/><path d="M590 540 L690 512"/>
+        </g>
+
+        <!-- upper extension -->
+        <path d="M300 190 L520 160 L700 200 L520 232 Z" fill="#fbf7ee"/>
+        <path d="M300 190 L300 246 L520 288 L520 232 Z" fill="#e9e0d1"/>
+        <path d="M520 232 L520 288 L700 256 L700 200 Z" fill="#c6bba7"/>
+
+        <!-- light shaft -->
+        <path d="M560 300 L720 250 L720 430 L560 470 Z" fill="#fff6e4" opacity=".28"/>
+
+        <!-- vermilion marker -->
+        <rect x="596" y="596" width="10" height="34" fill="#e2542c"/>
+        <circle cx="601" cy="640" r="3" fill="#e2542c"/>
+      </svg>
+      <p class="vlabel">49 El-Horreya · mixed use · 4,200 m²</p>
+    </div>
+  </section>
+
+  <div class="index">
+    <a class="prow" href="#"><span class="n">01</span><span class="t">Harbour House</span><span class="m">Alexandria · 2026</span></a>
+    <a class="prow" href="#"><span class="n">02</span><span class="t">Canal Offices</span><span class="m">Cairo · 2025</span></a>
+    <a class="prow" href="#"><span class="n">03</span><span class="t">Sidi Gaber Lofts</span><span class="m">Alexandria · 2024</span></a>
+  </div>
+</div>
+</body>
+</html>
